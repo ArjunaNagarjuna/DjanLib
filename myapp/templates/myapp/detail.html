@@ -1,0 +1,33 @@
+{% extends "myapp/base.html" %}
+{% load static %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                {% if book.book_image %}
+                    <img src="{{ book.book_image.url }}" class="card-img-top" alt="{{ book.name }}" style="height: 350px; object-fit: cover;">
+                {% else %}
+                    <img src="{% static 'images/no_image.png' %}" class="card-img-top" alt="No image available" style="height: 350px; object-fit: cover;">
+                {% endif %}
+
+                <div class="card-body text-center">
+                    <h2 class="card-title fw-bold text-primary mb-3">{{ book.name }}</h2>
+                    <p class="card-text text-muted">{{ book.desc }}</p>
+                    <h5 class="text-success fw-semibold mb-4">Price: ₹{{ book.price }}</h5>
+
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{% url 'myapp:update' book.id %}" class="btn btn-outline-warning px-4 rounded-pill fw-semibold shadow-sm">
+                             Update
+                        </a>
+                        <a href="{% url 'myapp:delete' book.id %}" class="btn btn-outline-danger px-4 rounded-pill fw-semibold shadow-sm">
+                             Delete
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

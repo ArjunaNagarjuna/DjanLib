@@ -1,0 +1,127 @@
+aaa{% extends "myapp/base.html" %}
+{% load static %}
+
+{% block body %}
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+  body {
+    font-family: "Inter", sans-serif;
+    background: linear-gradient(145deg, #f8fafc, #eef1f6);
+    color: #111;
+  }
+
+  .title-section {
+    text-align: center;
+    margin: 70px 0 50px;
+  }
+
+  .title-section h1 {
+    font-weight: 700;
+    font-size: 2.4rem;
+    color: #1e293b;
+  }
+
+  .title-section p {
+    color: #64748b;
+    font-size: 1.05rem;
+  }
+
+  /* 🧊 Modern Card Styling */
+  .book-card {
+    position: relative;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s ease;
+    overflow: hidden;
+    padding: 20px 15px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+  }
+
+  .book-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  }
+
+  .book-card img {
+    width: 90%;
+    height: 190px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin: 10px 0 20px;
+    background: #f8fafc;
+    padding: 8px;
+  }
+
+  .card-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #0f172a;
+  }
+
+  .card-text {
+    font-size: 0.95rem;
+    color: #475569;
+    margin-bottom: 18px;
+  }
+
+  .btn-glow {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 25px;
+    background: linear-gradient(90deg, #007bff, #00b4d8);
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-glow:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.3);
+  }
+
+  /* 💨 Grid breathing space */
+  .row.g-4 {
+    row-gap: 40px;
+    column-gap: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .book-card img {
+      height: 150px;
+    }
+  }
+</style>
+
+<div class="container">
+  <div class="title-section">
+    <h1>Explore Our Learning Library</h1>
+    <p>Curated tech books and AI guides designed to elevate your knowledge.</p>
+  </div>
+
+  <div class="row g-4 justify-content-center">
+    {% for book in book_list %}
+      <div class="col-lg-3 col-md-4 col-sm-6 d-flex justify-content-center">
+        <div class="book-card">
+          {% if book.book_image %}
+            <img src="{{ book.book_image.url }}" alt="{{ book.name }}">
+          {% else %}
+            <img src="{% static 'images/no_image.png' %}" alt="No Image Available">
+          {% endif %}
+          <h5 class="card-title">{{ book.name }}</h5>
+          <p class="card-text">₹ {{ book.price }}</p>
+          <a href="{% url 'myapp:detail' book.id %}" class="btn-glow">View Details</a>
+        </div>
+      </div>
+    {% empty %}
+      <div class="text-center text-muted py-5">
+        <h4>No books available yet 📚</h4>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
